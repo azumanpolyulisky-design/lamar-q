@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lamar-Q - Belajar & Buat Surat Lamaran Kerja Baku</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-serif-surat { font-family: 'Merriweather', serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <header class="bg-blue-600 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="pindahTab('beranda')">
+                <span class="text-2xl">📝</span>
+                <span class="text-2xl font-extrabold tracking-wide">Lamar-Q</span>
+            </div>
+            <nav class="hidden md:flex space-x-6 font-medium">
+                <button onclick="pindahTab('beranda')" class="hover:text-blue-200 transition" id="nav-beranda">Beranda</button>
+                <button onclick="pindahTab('materi')" class="hover:text-blue-200 transition" id="nav-materi">Materi</button>
+                <button onclick="pindahTab('buat')" class="hover:text-blue-200 transition" id="nav-buat">Buat Surat</button>
+                <button onclick="pindahTab('contoh')" class="hover:text-blue-200 transition" id="nav-contoh">Contoh</button>
+                <button onclick="pindahTab('kuis')" class="hover:text-blue-200 transition" id="nav-kuis">Kuis</button>
+            </nav>
+            <button onclick="pindahTab('buat')" class="bg-amber-500 hover:bg-amber-600 text-white px-4 py-2 rounded-xl font-bold text-sm shadow transition">
+                + Buat Surat
+            </button>
+        </div>
+        <!-- Mobile Nav -->
+        <div class="md:hidden flex justify-around bg-blue-700 py-2 text-xs font-semibold">
+            <button onclick="pindahTab('beranda')">Beranda</button>
+            <button onclick="pindahTab('materi')">Materi</button>
+            <button onclick="pindahTab('buat')">Buat</button>
+            <button onclick="pindahTab('contoh')">Contoh</button>
+            <button onclick="pindahTab('kuis')">Kuis</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-8">
+
+        <!-- TAB BERANDA -->
+        <section id="tab-beranda" class="space-y-8">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-3xl p-8 md:p-12 shadow-xl">
+                <span class="bg-blue-500/50 text-blue-100 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Aplikasi Karir & Edukasi</span>
+                <h1 class="text-3xl md:text-5xl font-extrabold mt-4 mb-3">Lamar-Q</h1>
+                <p class="text-blue-100 text-base md:text-lg max-w-2xl leading-relaxed">
+                    Belajar kaidah penulisan surat lamaran kerja resmi sesuai EYD dan susun surat profesional Anda dengan instan, rapi, dan siap unduh PDF.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-4">
+                    <button onclick="pindahTab('buat')" class="bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold px-6 py-3 rounded-2xl shadow-lg transition">
+                        ✍️ Buat Surat Sekarang
+                    </button>
+                    <button onclick="pindahTab('materi')" class="bg-white/10 hover:bg-white/20 text-white border border-white/30 font-bold px-6 py-3 rounded-2xl transition">
+                        📖 Pelajari Materi
+                    </button>
+                </div>
+            </div>
+
+            <div>
+                <h2 class="text-xl font-bold mb-4 text-slate-800">Pilih Layanan Utama</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                    <div onclick="pindahTab('materi')" class="bg-blue-50 hover:bg-blue-100 border border-blue-200 p-6 rounded-2xl cursor-pointer shadow-sm transition transform hover:-translate-y-1">
+                        <div class="text-3xl mb-3">📖</div>
+                        <h3 class="font-bold text-blue-900 text-lg">Materi</h3>
+                        <p class="text-sm text-blue-700 mt-1">Bagian & kaidah baku surat lamaran</p>
+                    </div>
+                    <div onclick="pindahTab('buat')" class="bg-amber-50 hover:bg-amber-100 border border-amber-200 p-6 rounded-2xl cursor-pointer shadow-sm transition transform hover:-translate-y-1">
+                        <div class="text-3xl mb-3">✍️</div>
+                        <h3 class="font-bold text-amber-900 text-lg">Buat Surat</h3>
+                        <p class="text-sm text-amber-700 mt-1">Susun data diri & simpan ke PDF</p>
+                    </div>
+                    <div onclick="pindahTab('contoh')" class="bg-purple-50 hover:bg-purple-100 border border-purple-200 p-6 rounded-2xl cursor-pointer shadow-sm transition transform hover:-translate-y-1">
+                        <div class="text-3xl mb-3">📄</div>
+                        <h3 class="font-bold text-purple-900 text-lg">Contoh</h3>
+                        <p class="text-sm text-purple-700 mt-1">Contoh bagian ditandai warna</p>
+                    </div>
+                    <div onclick="pindahTab('kuis')" class="bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 p-6 rounded-2xl cursor-pointer shadow-sm transition transform hover:-translate-y-1">
+                        <div class="text-3xl mb-3">📝</div>
+                        <h3 class="font-bold text-emerald-900 text-lg">Kuis</h3>
+                        <p class="text-sm text-emerald-700 mt-1">Uji pemahaman & skor terbaik</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-6 text-amber-900 shadow-sm">
+                <h4 class="font-bold flex items-center gap-2 mb-2"><span>💡</span> Tips Cepat Menulis Lamaran</h4>
+                <p class="text-sm leading-relaxed">
+                    Pastikan Anda menulis menggunakan bahasa Indonesia yang baku. Hindari singkatan seperti "yg", "dgn", atau "sbg". Gunakan huruf kapital dengan benar pada nama instansi dan posisi yang dilamar.
+                </p>
+            </div>
+        </section>
+
+        <!-- TAB MATERI -->
+        <section id="tab-materi" class="hidden space-y-6">
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-800">Materi & Kaidah Surat Lamaran Kerja</h2>
+                <p class="text-slate-600 text-sm mt-1">Pelajari 8 bagian penting penulisan surat resmi sesuai EYD.</p>
+            </div>
+            <div id="materi-list" class="space-y-4"></div>
+        </section>
+
+        <!-- TAB BUAT SURAT -->
+        <section id="tab-buat" class="hidden space-y-6">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-800">Penyusun Surat Lamaran Kerja</h2>
+                    <p class="text-slate-600 text-sm mt-1">Isi formulir di bawah ini untuk merakit surat lamaran baku Anda.</p>
+                </div>
+                <div id="step-indicator" class="text-sm font-bold text-blue-600 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-200">Langkah 1/5</div>
+            </div>
+
+            <div class="bg-white p-6 md:p-8 rounded-3xl shadow-md border border-slate-200">
+                <form id="form-surat" class="space-y-5" onsubmit="event.preventDefault();">
+                    <div id="form-step-content" class="space-y-4"></div>
+
+                    <div class="flex justify-between pt-6 border-t border-slate-100">
+                        <button type="button" id="btn-prev" onclick="langkahSebelumnya()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-bold hover:bg-slate-100 transition hidden">Kembali</button>
+                        <button type="button" id="btn-next" onclick="langkahBerikutnya()" class="px-6 py-2.5 rounded-xl bg-blue-600 text-white font-bold hover:bg-blue-700 shadow transition ml-auto">Lanjut</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB CONTOH -->
+        <section id="tab-contoh" class="hidden space-y-6">
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-800">Contoh Surat Lamaran Kerja</h2>
+                <p class="text-slate-600 text-sm mt-1">Setiap bagian surat ditandai dengan warna dan label penjelasan struktur baku.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="contoh-chips"></div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-3">Legenda Warna Bagian Surat</h4>
+                <div class="flex flex-wrap gap-3" id="legenda-list"></div>
+            </div>
+
+            <div class="bg-white p-8 rounded-3xl shadow-lg border border-slate-200 font-serif-surat text-sm leading-relaxed" id="contoh-preview"></div>
+        </section>
+
+        <!-- TAB KUIS -->
+        <section id="tab-kuis" class="hidden space-y-6">
+            <div class="max-w-xl mx-auto bg-white p-8 rounded-3xl shadow-lg border border-slate-200" id="kuis-container">
+                <!-- Content injected dynamically -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-slate-500 text-xs">
+        <p>Lamar-Q Web Edition &copy; 2026 - Aplikasi Belajar & Penyusun Surat Lamaran Kerja Baku</p>
+    </footer>
+
+    <script>
+        // Data Store
+        const daftarMateri = [
+            { judul: "Tempat dan Tanggal", fungsi: "Menunjukkan tempat dan waktu surat dibuat. Letaknya di kanan atas surat.", kaidah: ["Nama kota diikuti tanda koma, lalu tanggal.", "Nama kota dan nama bulan diawali huruf kapital. Bulan ditulis lengkap.", "Tidak diakhiri tanda titik."], contoh: "Pekanbaru, 12 Desember 2026" },
+            { judul: "Lampiran", fungsi: "Menyatakan jumlah berkas yang disertakan bersama surat lamaran.", kaidah: ["Kata Lampiran diawali huruf kapital dan diikuti tanda titik dua.", "Jumlah ditulis dengan angka, diikuti kata satuan seperti berkas atau lembar.", "Tidak diakhiri tanda titik."], contoh: "Lampiran : 5 berkas" },
+            { judul: "Perihal", fungsi: "Menyatakan inti surat dalam satu frasa yang singkat.", kaidah: ["Huruf awal setiap kata penting ditulis kapital.", "Tidak digarisbawahi dan tidak diakhiri tanda titik.", "Singkat, jelas, dan sesuai isi surat."], contoh: "Perihal : Lamaran Pekerjaan" },
+            { judul: "Alamat Tujuan", fungsi: "Menyebutkan pihak yang dituju oleh surat.", kaidah: ["Diawali singkatan Yth. (Yang terhormat), tanpa kata Kepada.", "Singkatan Yth. diakhiri titik. Nama jabatan & perusahaan kapital.", "Kata depan di ditulis terpisah dari nama kota (di Pekanbaru)."], contoh: "Yth. Pimpinan PT Riau Maju Sejahtera\ndi Pekanbaru" },
+            { judul: "Salam Pembuka", fungsi: "Sapaan awal kepada pembaca surat.", kaidah: ["Hanya huruf pertama yang kapital: Dengan hormat.", "Diakhiri tanda koma, bukan titik.", "Ditulis rata kiri."], contoh: "Dengan hormat," },
+            { judul: "Isi Surat", fungsi: "Memuat sumber informasi lowongan, maksud melamar, data diri, pendidikan, pengalaman, dan keahlian.", kaidah: ["Gunakan bahasa baku: saya, tidak, yang, dengan, sebagai.", "Awalan di- serangkai dengan kata kerja, kata depan di terpisah.", "Setiap kalimat diawali huruf kapital dan diakhiri titik."], contoh: "Berdasarkan informasi yang saya peroleh, PT Riau Maju Sejahtera membuka lowongan..." },
+            { judul: "Penutup", fungsi: "Menegaskan harapan dan menyampaikan ucapan terima kasih.", kaidah: ["Diawali kata Demikian.", "Terima kasih ditulis terpisah, bukan terimakasih."], contoh: "Demikian surat lamaran ini saya buat. Atas perhatian Bapak/Ibu, saya ucapkan terima kasih." },
+            { judul: "Salam Penutup & Tanda Tangan", fungsi: "Mengakhiri surat dan mengesahkannya dengan tanda tangan serta nama pelamar.", kaidah: ["Hormat saya diakhiri tanda koma.", "Sisakan ruang kosong untuk tanda tangan pelamar."], contoh: "Hormat saya,\n\n\nNama Lengkap" }
+        ];
+
+        const warnaBagian = {
+            "Tanggal": { bg: "#FFEBEE", border: "#E53935", text: "#C62828" },
+            "Lampiran": { bg: "#FFF3E0", border: "#FB8C00", text: "#EF6C00" },
+            "Perihal": { bg: "#FFFDE7", border: "#C49000", text: "#F57F17" },
+            "Alamat": { bg: "#E8F5E9", border: "#43A047", text: "#2E7D32" },
+            "Salam Pembuka": { bg: "#E0F2F1", border: "#00897B", text: "#00695C" },
+            "Isi": { bg: "#E3F2FD", border: "#1E88E5", text: "#1565C0" },
+            "Penutup": { bg: "#F3E5F5", border: "#8E24AA", text: "#6A1B9A" },
+            "Tanda Tangan": { bg: "#FCE4EC", border: "#D81B60", text: "#AD1457" }
+        };
+
+        const bankSoal = [
+            { tanya: "Urutan bagian surat lamaran yang benar adalah ...", pilihan: ["Tempat dan tanggal, lampiran, perihal, alamat tujuan, salam pembuka, isi, penutup, tanda tangan", "Alamat tujuan, tempat dan tanggal, perihal, lampiran, salam pembuka, isi, penutup, tanda tangan", "Salam pembuka, perihal, lampiran, tempat dan tanggal, alamat tujuan, isi, penutup, tanda tangan", "Tempat dan tanggal, perihal, alamat tujuan, isi, salam pembuka, lampiran, penutup, tanda tangan"], benar: 0, bahas: "Surat lamaran dibuka dengan tempat dan tanggal, lalu lampiran, perihal, dan alamat tujuan." },
+            { tanya: "Penulisan tempat dan tanggal yang benar adalah ...", pilihan: ["Pekanbaru 5 Mei 2026", "Pekanbaru, 5 Mei 2026", "Pekanbaru, 5 mei 2026", "Pekanbaru, 5 Mei 2026."], benar: 1, bahas: "Nama kota diikuti koma, nama bulan diawali huruf kapital, dan tidak diakhiri titik." },
+            { tanya: "Penulisan perihal yang benar adalah ...", pilihan: ["Perihal : Lamaran Pekerjaan", "perihal : Lamaran Pekerjaan.", "Perihal : LAMARAN PEKERJAAN.", "Perihal : lamaran pekerjaan,"], benar: 0, bahas: "Perihal diawali huruf kapital, setiap kata penting berhuruf awal kapital, dan tidak diakhiri tanda baca." },
+            { tanya: "Singkatan Yth. pada alamat tujuan surat berarti ...", pilihan: ["Yang terhormat", "Yang tertulis", "Yth. hormat", "Yang terhitung"], benar: 0, bahas: "Yth. adalah singkatan dari Yang terhormat dan ditulis dengan titik di akhir." }
+        ];
+
+        const contohData = [
+            {
+                judul: "Perusahaan Swasta",
+                data: { nama: "Rian Pratama, S.E.", tempatLahir: "Padang", tanggalLahir: "14 Maret 2000", alamat: "Jl. Sudirman No. 45, Pekanbaru", telepon: "081234567890", email: "rian.pratama@email.com", jabatanTujuan: "Manajer Personalia", perusahaan: "PT Riau Maju Sejahtera", kotaPerusahaan: "Pekanbaru", posisi: "Staf Akuntansi", sumber: "situs lowongan kerja resmi", kotaSurat: "Pekanbaru", tanggalSurat: "12 Desember 2026", pendidikan: "S1 Akuntansi Universitas Riau", keahlian: "Menguasai laporan keuangan, perpajakan, dan Microsoft Excel tingkat lanjut.", pengalaman: "Staff Keuangan di CV Berkah Jaya (2024-2025)", lampiran: ["Daftar riwayat hidup", "Fotokopi ijazah dan transkrip nilai", "Fotokopi KTP", "Pas foto berwarna terbaru"] }
+            },
+            {
+                judul: "Instansi Pemerintah",
+                data: { nama: "Siti Rahma, S.Pd.", tempatLahir: "Bukittinggi", tanggalLahir: "22 Mei 1998", alamat: "Jl. Melati No. 12, Pekanbaru", telepon: "082345678901", email: "siti.rahma@email.com", jabatanTujuan: "Kepala Dinas Pendidikan", perusahaan: "Dinas Pendidikan Provinsi Riau", kotaPerusahaan: "Pekanbaru", posisi: "Guru Bahasa Indonesia", sumber: "pengumuman resmi instansi", kotaSurat: "Pekanbaru", tanggalSurat: "12 Desember 2026", pendidikan: "S1 Pendidikan Bahasa dan Sastra Indonesia", keahlian: "Penyusunan kurikulum pembelajaran dan public speaking.", pengalaman: "Guru honorer di SMAN 1 Pekanbaru (2022-2025)", lampiran: ["Daftar riwayat hidup", "Fotokopi ijazah", "Sertifikat pendidik"] }
+            }
+        ];
+
+        // Navigation
+        function pindahTab(tab) {
+            ['beranda', 'materi', 'buat', 'contoh', 'kuis'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const nav = document.getElementById(`nav-${t}`);
+                if (nav) nav.classList.remove('text-amber-300', 'font-bold');
+            });
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            const activeNav = document.getElementById(`nav-${tab}`);
+            if (activeNav) activeNav.classList.add('text-amber-300', 'font-bold');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (tab === 'materi') renderMateri();
+            if (tab === 'buat') renderFormStep();
+            if (tab === 'contoh') renderContoh(0);
+            if (tab === 'kuis') renderKuis();
+        }
+
+        // Materi Renderer
+        function renderMateri() {
+            const container = document.getElementById('materi-list');
+            container.innerHTML = daftarMateri.map((m, i) => `
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                    <div onclick="toggleMateri(${i})" class="p-5 flex items-center justify-between cursor-pointer hover:bg-slate-50 transition">
+                        <div class="flex items-center space-x-4">
+                            <span class="w-8 h-8 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center text-sm">${i+1}</span>
+                            <h3 class="font-bold text-slate-800 text-lg">${m.judul}</h3>
+                        </div>
+                        <span id="arrow-${i}" class="text-slate-400 font-bold">▼</span>
+                    </div>
+                    <div id="body-${i}" class="hidden px-6 pb-6 pt-2 border-t border-slate-100 space-y-4">
+                        <p class="text-slate-600">${m.fungsi}</p>
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-sm mb-2">Kaidah Penulisan:</h4>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-slate-600">
+                                ${m.kaidah.map(k => `<li>${k}</li>`).join('')}
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-sm mb-2">Contoh:</h4>
+                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 font-serif-surat text-sm whitespace-pre-line text-slate-800">${m.contoh}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleMateri(i) {
+            const body = document.getElementById(`body-${i}`);
+            const arrow = document.getElementById(`arrow-${i}`);
+            body.classList.toggle('hidden');
+            arrow.textContent = body.classList.contains('hidden') ? '▼' : '▲';
+        }
+
+        // Buat Surat State & Form Steps
+        let currentStep = 0;
+        const formData = {
+            nama: "Rian Pratama", tempatLahir: "Pekanbaru", tanggalLahir: "14 Maret 2000",
+            alamat: "Jl. Sudirman No. 10, Pekanbaru", telepon: "081234567890", email: "rian@email.com",
+            kotaSurat: "Pekanbaru", tanggalSurat: "12 Desember 2026", jabatanTujuan: "Manajer Personalia",
+            perusahaan: "PT Riau Maju Sejahtera", kotaPerusahaan: "Pekanbaru", posisi: "Staf Administrasi",
+            sumber: "situs lowongan kerja", pendidikan: "S1 Manajemen", keahlian: "Microsoft Office & Analisis Data",
+            pengalaman: "Staf Magang di PT Berkah (2024)", lampiran: ["Daftar riwayat hidup", "Fotokopi ijazah"]
+        };
+
+        const steps = [
+            { title: "Data Diri Pelamar", fields: [
+                { key: "nama", label: "Nama Lengkap dengan Gelar" },
+                { key: "tempatLahir", label: "Tempat Lahir" },
+                { key: "tanggalLahir", label: "Tanggal Lahir (contoh: 14 Maret 2000)" },
+                { key: "alamat", label: "Alamat Domisili", textarea: true },
+                { key: "telepon", label: "Nomor Telepon / WhatsApp" },
+                { key: "email", label: "Alamat Email" }
+            ]},
+            { title: "Tujuan & Lowongan", fields: [
+                { key: "kotaSurat", label: "Kota Tempat Surat Dibuat" },
+                { key: "tanggalSurat", label: "Tanggal Surat" },
+                { key: "jabatanTujuan", label: "Jabatan Tujuan (misal: Manajer HRD)" },
+                { key: "perusahaan", label: "Nama Perusahaan / Instansi" },
+                { key: "kotaPerusahaan", label: "Kota Perusahaan" },
+                { key: "posisi", label: "Posisi yang Dilamar" },
+                { key: "sumber", label: "Sumber Informasi Lowongan" }
+            ]},
+            { title: "Pendidikan & Keahlian", fields: [
+                { key: "pendidikan", label: "Pendidikan Terakhir" },
+                { key: "keahlian", label: "Keahlian Utama", textarea: true }
+            ]},
+            { title: "Pengalaman Kerja", fields: [
+                { key: "pengalaman", label: "Pengalaman Kerja / Organisasi", textarea: true }
+            ]},
+            { title: "Pratinjau & Unduh PDF", preview: true }
+        ];
+
+        function renderFormStep() {
+            document.getElementById('step-indicator').textContent = `Langkah ${currentStep + 1} dari ${steps.length}`;
+            const content = document.getElementById('form-step-content');
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+
+            if (currentStep > 0) btnPrev.classList.remove('hidden');
+            else btnPrev.classList.add('hidden');
+
+            if (currentStep === steps.length - 1) {
+                btnNext.textContent = "Simpan ke PDF";
+                btnNext.onclick = unduhPDF;
+                btnNext.className = "px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold shadow transition ml-auto";
+            } else {
+                btnNext.textContent = "Lanjut";
+                btnNext.onclick = langkahBerikutnya;
+                btnNext.className = "px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow transition ml-auto";
+            }
+
+            const step = steps[currentStep];
+            if (step.preview) {
+                content.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 border border-blue-200 p-4 rounded-xl text-sm text-blue-900">
+                            Surat lamaran Anda telah tersusun rapi sesuai kaidah bahasa baku. Klik tombol di bawah untuk mengunduh PDF.
+                        </div>
+                        <div id="surat-render-area" class="bg-white border border-slate-300 p-8 rounded-2xl shadow font-serif-surat text-sm leading-relaxed space-y-4 text-slate-800">
+                            ${bangunHTMLSurat()}
+                        </div>
+                    </div>
+                `;
+            } else {
+                content.innerHTML = step.fields.map(f => `
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-1">${f.label}</label>
+                        ${f.textarea ?
+                            `<textarea rows="3" oninput="formData['${f.key}'] = this.value" class="w-full border border-slate-300 rounded-xl p-3 text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">${formData[f.key] || ''}</textarea>` :
+                            `<input type="text" value="${formData[f.key] || ''}" oninput="formData['${f.key}'] = this.value" class="w-full border border-slate-300 rounded-xl p-3 text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">`
+                        }
+                    </div>
+                `).join('');
+            }
+        }
+
+        function langkahBerikutnya() {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                renderFormStep();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function langkahSebelumnya() {
+            if (currentStep > 0) {
+                currentStep--;
+                renderFormStep();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function bangunHTMLSurat() {
+            return `
+                <div class="text-right">${formData.kotaSurat || 'Kota'}, ${formData.tanggalSurat || 'Tanggal'}</div>
+                <br>
+                <div>Lampiran : ${formData.lampiran ? formData.lampiran.length : 2} berkas<br>Perihal : Lamaran Pekerjaan</div>
+                <br>
+                <div>Yth. ${formData.jabatanTujuan || 'Pimpinan'}<br>${formData.perusahaan || 'Perusahaan'}<br>di ${formData.kotaPerusahaan || 'Kota'}</div>
+                <br>
+                <div>Dengan hormat,</div>
+                <br>
+                <div>Berdasarkan informasi yang saya peroleh dari ${formData.sumber || 'sumber lowongan'}, ${formData.perusahaan || 'perusahaan'} membuka lowongan pekerjaan. Sehubungan dengan hal tersebut, saya yang bertanda tangan di bawah ini:</div>
+                <br>
+                <div class="pl-6 space-y-1">
+                    <div>Nama : ${formData.nama}</div>
+                    <div>Tempat/Tanggal Lahir : ${formData.tempatLahir}, ${formData.tanggalLahir}</div>
+                    <div>Pendidikan Terakhir : ${formData.pendidikan}</div>
+                    <div>Alamat : ${formData.alamat}</div>
+                    <div>Nomor Telepon : ${formData.telepon}</div>
+                    <div>Email : ${formData.email}</div>
+                </div>
+                <br>
+                <div>bermaksud mengajukan permohonan kerja untuk mengisi posisi sebagai ${formData.posisi || 'Staf'}. ${formData.keahlian ? 'Saya memiliki keahlian ' + formData.keahlian + '.' : ''} ${formData.pengalaman ? 'Selain itu, saya memiliki pengalaman: ' + formData.pengalaman + '.' : ''}</div>
+                <br>
+                <div>Sebagai bahan pertimbangan Bapak/Ibu, bersama ini saya lampirkan:</div>
+                <ol class="list-decimal pl-8 space-y-1">
+                    ${(formData.lampiran || ["Daftar riwayat hidup", "Fotokopi ijazah"]).map(l => `<li>${l}</li>`).join('')}
+                </ol>
+                <br>
+                <div>Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.</div>
+                <br>
+                <div class="float-right text-right">
+                    Hormat saya,<br><br><br><br>
+                    <strong>${formData.nama}</strong>
+                </div>
+                <div class="clear-both"></div>
+            `;
+        }
+
+        function unduhPDF() {
+            const element = document.getElementById('surat-render-area');
+            const opt = {
+                margin: 10,
+                filename: `Surat_Lamaran_${(formData.nama || 'Pelamar').replace(/[^a-zA-Z0-9]/g, '_')}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().from(element).set(opt).save();
+        }
+
+        // Contoh Surat Renderer
+        function renderContoh(index) {
+            const c = contohData[index];
+            const chipsContainer = document.getElementById('contoh-chips');
+            chipsContainer.innerHTML = contohData.map((item, i) => `
+                <button onclick="renderContoh(${i})" class="px-4 py-2 rounded-xl font-bold text-sm transition ${i === index ? 'bg-blue-600 text-white shadow' : 'bg-white text-slate-700 border border-slate-200 hover:bg-slate-50'}">
+                    ${item.judul}
+                </button>
+            `).join('');
+
+            const legendaContainer = document.getElementById('legenda-list');
+            legendaContainer.innerHTML = Object.entries(warnaBagian).map(([nama, w]) => `
+                <div class="flex items-center space-x-2 text-xs font-semibold px-3 py-1.5 rounded-lg border" style="background:${w.bg}; border-color:${w.border}; color:${w.text};">
+                    <span class="w-2.5 h-2.5 rounded-full" style="background:${w.border}"></span>
+                    <span>${nama}</span>
+                </div>
+            `).join('');
+
+            const d = c.data;
+            const preview = document.getElementById('contoh-preview');
+            preview.innerHTML = `
+                <div style="background:${warnaBagian.Tanggal.bg}; border-left:4px solid ${warnaBagian.Tanggal.border}; padding:8px 12px; margin-bottom:8px; border-radius:4px;">
+                    <span style="font-size:10px; font-weight:bold; color:${warnaBagian.Tanggal.text}; display:block;">BAGIAN: TANGGAL</span>
+                    <div class="text-right font-serif-surat">${d.kotaSurat}, ${d.tanggalSurat}</div>
+                </div>
+                <div style="background:${warnaBagian.Lampiran.bg}; border-left:4px solid ${warnaBagian.Lampiran.border}; padding:8px 12px; margin-bottom:8px; border-radius:4px;">
+                    <span style="font-size:10px; font-weight:bold; color:${warnaBagian.Lampiran.text}; display:block;">BAGIAN: LAMPIRAN</span>
+                    Lampiran : ${d.lampiran.length} berkas
+                </div>
+                <div style="background:${warnaBagian.Perihal.bg}; border-left:4px solid ${warnaBagian.Perihal.border}; padding:8px 12px; margin-bottom:8px; border-radius:4px;">
+                    <span style="font-size:10px; font-weight:bold; color:${warnaBagian.Perihal.text}; display:block;">BAGIAN: PERIHAL</span>
+                    Perihal : Lamaran Pekerjaan
+                </div>
+                <br>
+                <div style="background:${warnaBagian.Alamat.bg}; border-left:4px solid ${warnaBagian.Alamat.border}; padding:8px 12px; margin-bottom:8px; border-radius:4px;">
+                    <span style="font-size:10px; font-weight:bold; color:${warnaBagian.Alamat.text}; display:block;">BAGIAN: ALAMAT TUJUAN</span>
+                    Yth. ${d.jabatanTujuan}<br>${d.perusahaan}<br>di ${d.kotaPerusahaan}
+                </div>
+                <br>
+                <div style="background:${warnaBagian["Salam Pembuka"].bg}; border-left:4px solid ${warnaBagian["Salam Pembuka"].border}; padding:8px 12px; margin-bottom:8px; border-radius:4px;">
+                    <span style="font-size:10px; font-weight:bold; color:${warnaBagian["Salam Pembuka"].text}; display:block;">BAGIAN: SALAM PEMBUKA</span>
+                    Dengan hormat,
+                </div>
+                <br>
+                <div style="background:${warnaBagian.Isi.bg}; border-left:4px solid ${warnaBagian.Isi.border}; padding:8px 12px; margin-bottom:8px; border-radius:4px;">
+                    <span style="font-size:10px; font-weight:bold; color:${warnaBagian.Isi.text}; display:block;">BAGIAN: ISI SURAT</span>
+                    Berdasarkan informasi yang saya peroleh dari ${d.sumber}, ${d.perusahaan} membuka lowongan pekerjaan untuk posisi ${d.posisi}. Sehubungan dengan hal tersebut, saya yang bertanda tangan di bawah ini:<br><br>
+                    Nama : ${d.nama}<br>Tempat/Tanggal Lahir : ${d.tempatLahir}, ${d.tanggalLahir}<br>Pendidikan : ${d.pendidikan}<br>Alamat : ${d.alamat}<br>Telepon : ${d.telepon}<br>Email : ${d.email}<br><br>
+                    bermaksud mengajukan permohonan kerja sebagai ${d.posisi}. ${d.keahlian}
+                </div>
+                <br>
+                <div style="background:${warnaBagian.Penutup.bg}; border-left:4px solid ${warnaBagian.Penutup.border}; padding:8px 12px; margin-bottom:8px; border-radius:4px;">
+                    <span style="font-size:10px; font-weight:bold; color:${warnaBagian.Penutup.text}; display:block;">BAGIAN: PENUTUP</span>
+                    Demikian surat lamaran ini saya buat dengan sebenar-benarnya. Atas perhatian dan kesempatan yang Bapak/Ibu berikan, saya ucapkan terima kasih.
+                </div>
+                <br>
+                <div style="background:${warnaBagian["Tanda Tangan"].bg}; border-left:4px solid ${warnaBagian["Tanda Tangan"].border}; padding:8px 12px; margin-bottom:8px; border-radius:4px;" class="float-right text-right">
+                    <span style="font-size:10px; font-weight:bold; color:${warnaBagian["Tanda Tangan"].text}; display:block;">BAGIAN: TANDA TANGAN</span>
+                    Hormat saya,<br><br><br><strong>${d.nama}</strong>
+                </div>
+                <div class="clear-both"></div>
+            `;
+        }
+
+        // Kuis Logic
+        let kuisNo = 0;
+        let kuisSkor = 0;
+        let kuisPilih = -1;
+        let kuisSelesai = false;
+
+        function renderKuis() {
+            const container = document.getElementById('kuis-container');
+            if (kuisSelesai) {
+                container.innerHTML = `
+                    <div class="text-center space-y-4">
+                        <div class="text-6xl">🏆</div>
+                        <h3 class="text-2xl font-bold">Kuis Selesai!</h3>
+                        <p class="text-lg">Skor Anda: <span class="font-extrabold text-blue-600">${kuisSkor}</span> dari ${bankSoal.size}</p>
+                        <button onclick="resetKuis()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-2xl shadow transition">Ulangi Kuis</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const soal = bankSoal[kuisNo];
+            container.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex justify-between text-xs font-bold text-slate-400 uppercase tracking-wider">
+                        <span>Soal ${kuisNo + 1} dari ${bankSoal.size}</span>
+                        <span>Skor: ${kuisSkor}</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div class="bg-blue-600 h-full transition-all duration-300" style="width: ${((kuisNo + 1) / bankSoal.size) * 100}%"></div>
+                    </div>
+                    <h3 class="font-bold text-slate-800 text-lg">${soal.tanya}</h3>
+                    <div class="space-y-2">
+                        ${soal.pilihan.map((p, idx) => {
+                            let btnClass = "w-full text-left p-4 rounded-2xl border transition font-medium text-sm ";
+                            if (kuisPilih === -1) {
+                                btnClass += "bg-white border-slate-200 hover:bg-blue-50 hover:border-blue-300 text-slate-700";
+                            } else if (idx === soal.benar) {
+                                btnClass += "bg-emerald-50 border-emerald-300 text-emerald-900 font-bold";
+                            } else if (idx === kuisPilih) {
+                                btnClass += "bg-rose-50 border-rose-300 text-rose-900";
+                            } else {
+                                btnClass += "bg-white border-slate-200 text-slate-400";
+                            }
+                            return `<button onclick="jawabKuis(${idx})" ${kuisPilih !== -1 ? 'disabled' : ''} class="${btnClass}">${String.fromCharCode(65 + idx)}. ${p}</button>`;
+                        }).join('')}
+                    </div>
+                    ${kuisPilih !== -1 ? `
+                        <div class="bg-slate-50 border border-slate-200 p-4 rounded-2xl space-y-2">
+                            <p class="font-bold text-sm ${kuisPilih === soal.benar ? 'text-emerald-600' : 'text-rose-600'}">
+                                ${kuisPilih === soal.benar ? '✓ Jawaban Benar!' : '✗ Jawaban Belum Tepat'}
+                            </p>
+                            <p class="text-xs text-slate-600">${soal.bahas}</p>
+                            <button onclick="lanjutKuis()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-sm shadow transition mt-2">
+                                ${kuisNo + 1 >= bankSoal.size ? 'Lihat Hasil' : 'Soal Berikutnya'}
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        function jawabKuis(idx) {
+            kuisPilih = idx;
+            if (idx === bankSoal[kuisNo].benar) kuisSkor++;
+            renderKuis();
+        }
+
+        function lanjutKuis() {
+            if (kuisNo + 1 >= bankSoal.size) {
+                kuisSelesai = true;
+            } else {
+                kuisNo++;
+                kuisPilih = -1;
+            }
+            renderKuis();
+        }
+
+        function resetKuis() {
+            kuisNo = 0;
+            kuisSkor = 0;
+            kuisPilih = -1;
+            kuisSelesai = false;
+            renderKuis();
+        }
+    </script>
+</body>
+</html>
