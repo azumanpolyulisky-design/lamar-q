@@ -1,3 +1,4 @@
+<img width="1254" height="1254" alt="1000367108" src="https://github.com/user-attachments/assets/92c2ccdf-4847-4323-a791-45ca71dc9293" />
 # 📝 Lamar-Q — Portal Karir, Generator Surat Lamaran & CV Profesional
 
 <p align="center">
